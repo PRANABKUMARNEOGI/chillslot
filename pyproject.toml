@@ -1,0 +1,15 @@
+[project]
+name = "chillslot"
+version = "0.9.0"
+description = "Wintertime oncology infusion and clinic-commute thermal-transition timing engine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[project.scripts]
+chillslot = "chillslot.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
