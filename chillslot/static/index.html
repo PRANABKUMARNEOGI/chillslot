@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChillSlot — Winter Infusion &amp; Corridor Timing Engine</title>
+  <meta name="description" content="Scheduling and transit-to-chair thermal buffer timing engine for wintertime oncology infusion clinics." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='4' fill='%23fffdf9' stroke='%231a4d4f' stroke-width='2'/%3E%3Cpath d='M8.5 16.5V7.5a1.5 1.5 0 0 1 3 0v9' stroke='%231a2023' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='16.5' r='2.3' fill='%231a2023'/%3E%3Cpath d='M14.5 9h3.5M14.5 12.5h3.5M14.5 16h2' stroke='%231a4d4f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M8 16.5V7.5C8 6.67 8.67 6 9.5 6S11 6.67 11 7.5v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="9.5" cy="16.5" r="2.2" fill="currentColor"/>
+          <path d="M14.5 9h3.5M14.5 12.5h3.5M14.5 16h2" stroke="#1A4D4F" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">ChillSlot</span>
+          <span class="brand-sub">Transit-to-Chair Timing</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main views">
+        <button class="nav-tab is-active" data-view="slots" id="tab-slots" role="tab" aria-selected="true">Slot Finder</button>
+        <button class="nav-tab" data-view="corridor" id="tab-corridor" role="tab" aria-selected="false">Corridor Map</button>
+        <button class="nav-tab" data-view="board" id="tab-board" role="tab" aria-selected="false">Clinic Board</button>
+        <button class="nav-tab" data-view="calibration" id="tab-calibration" role="tab" aria-selected="false">Calibration Log</button>
+      </nav>
+
+      <div class="topbar-controls">
+        <label class="sr-only" for="global-campus">Clinic Campus</label>
+        <select id="global-campus" class="ctrl-select" title="Clinic campus"></select>
+
+        <label class="sr-only" for="global-scenario">Weather Scenario</label>
+        <select id="global-scenario" class="ctrl-select" title="Forecast scenario">
+          <option value="baseline">Baseline Forecast</option>
+          <option value="front_early_90">Front 90m Early</option>
+          <option value="gust_spike">Gust Spike (+15 km/h)</option>
+          <option value="damp_drizzle">Damp Mist / Icing</option>
+        </select>
+
+        <button id="unit-toggle" class="unit-toggle" type="button" title="Toggle Celsius / Fahrenheit">°C</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell no-print" id="app-main">
+    <div id="status-banner" class="status-banner" hidden></div>
+    <section id="view-slots" class="view is-active" aria-label="Slot Finder"></section>
+    <section id="view-corridor" class="view" aria-label="Corridor Map" hidden></section>
+    <section id="view-board" class="view" aria-label="Clinic Operations Board" hidden></section>
+    <section id="view-calibration" class="view" aria-label="Calibration Log" hidden></section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <span>ChillSlot v0.9 · Operational scheduling &amp; thermal-transition aid (non-diagnostic; nurse-calibrated heuristics).</span>
+      <span id="weather-source-footer" class="mono">Source: Offline Baseline</span>
+    </div>
+  </footer>
+
+  <!-- Printable one-page patient & caregiver visit sheet -->
+  <section id="print-sheet" class="print-only" aria-label="Printable Visit Sheet"></section>
+
+  <!-- Simple toast feedback -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
