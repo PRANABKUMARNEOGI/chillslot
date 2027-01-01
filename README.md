@@ -1,4 +1,4 @@
-# ChillSlot
+# ❄️ ChillSlot
 
 **Wintertime oncology infusion & clinic-commute timing engine.**
 
