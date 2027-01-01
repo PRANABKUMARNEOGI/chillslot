@@ -18,7 +18,11 @@ It runs with **zero external runtime dependencies** (Python 3.11+ standard libra
 - **Exports & Printout**: Downloads RFC 5545 **`.ics` calendar reminders** (separate alarms for leaving home, warm hold, chair window, and exit before dusk drop), **CSV clinic board schedules**, and a clean **one-page printable visit sheet**.
 - **Real Forecast Support**: Uses Open-Meteo (no API key required) when switched to live mode, with explicit labeling and deterministic January climatology baselines for reproducible offline testing.
 
-## Quick Start
+
+
+## 🚀 Quick Start
+
+- Python **3.11** or higher
 
 ```bash
 # Run the web interface and REST API (seeds realistic sample clinic day automatically)
